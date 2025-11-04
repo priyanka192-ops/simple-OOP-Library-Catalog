@@ -1,0 +1,118 @@
+## Class 1: Book
+class Book:
+    """Represents a single book with a title and author."""
+    def __init__(self, title, author):
+        # Initialize the attributes (data) for a book
+        self.title = title
+        self.author = author
+        self.is_checked_out = False  # Status flag
+
+    def __str__(self):
+        """Returns a user-friendly string representation of the book."""
+        status = "Checked Out" if self.is_checked_out else "Available"
+        return f"'{self.title}' by {self.author} - Status: {status}"
+
+    def check_out(self):
+        """Changes the book status to checked out."""
+        if not self.is_checked_out:
+            self.is_checked_out = True
+            return True
+        return False
+
+    def return_book(self):
+        """Changes the book status to available."""
+        if self.is_checked_out:
+            self.is_checked_out = False
+            return True
+        return False
+
+## Class 2: Library
+class Library:
+    """Manages a collection of Book objects."""
+    def __init__(self):
+        # The main collection (a list of Book objects)
+        self.catalog = []
+
+    def add_book(self, book):
+        """Adds a Book object to the library's catalog."""
+        self.catalog.append(book)
+        print(f"📚 Added: {book.title}")
+
+    def display_catalog(self):
+        """Prints all books currently in the catalog."""
+        if not self.catalog:
+            print("\nThe library catalog is currently empty.")
+            return
+
+        print("\n--- Library Catalog ---")
+        for book in self.catalog:
+            # The __str__ method of the Book object is automatically called here
+            print(book)
+        print("-----------------------")
+
+    def find_book(self, title):
+        """Searches for a book by title (case-insensitive)."""
+        for book in self.catalog:
+            if book.title.lower() == title.lower():
+                return book
+        return None  # Return None if the book is not found
+
+    def check_out_book(self, title):
+        """Checks out a book if it's available."""
+        book = self.find_book(title)
+        if book:
+            if book.check_out():
+                print(f"✅ Successfully checked out '{book.title}'.")
+            else:
+                print(f"❌ '{book.title}' is already checked out.")
+        else:
+            print(f"❌ Book titled '{title}' not found in the catalog.")
+
+    def return_book_to_library(self, title):
+        """Returns a book if it was previously checked out."""
+        book = self.find_book(title)
+        if book:
+            if book.return_book():
+                print(f"✅ Successfully returned '{book.title}'.")
+            else:
+                print(f"❌ '{book.title}' was not checked out.")
+        else:
+            print(f"❌ Book titled '{title}' not found in the catalog.")
+
+# --- Demonstration and Usage ---
+
+def main():
+    # 1. Create a Library object (an instance of the Library class)
+    my_library = Library()
+
+    # 2. Create Book objects (instances of the Book class)
+    book1 = Book("The Hitchhiker's Guide to the Galaxy", "Douglas Adams")
+    book2 = Book("Pride and Prejudice", "Jane Austen")
+    book3 = Book("Sapiens: A Brief History of Humankind", "Yuval Noah Harari")
+
+    # 3. Add the books to the library
+    my_library.add_book(book1)
+    my_library.add_book(book2)
+    my_library.add_book(book3)
+
+    # 4. View the initial catalog
+    my_library.display_catalog()
+
+    # 5. Perform operations
+    print("\n--- Performing Operations ---")
+    my_library.check_out_book("Pride and Prejudice")
+    my_library.check_out_book("Pride and Prejudice")  # Try to check out again
+    my_library.check_out_book("Nonexistent Book")     # Try a book not in catalog
+
+    # 6. View the catalog after check out
+    my_library.display_catalog()
+
+    # 7. Return a book
+    my_library.return_book_to_library("Pride and Prejudice")
+    my_library.return_book_to_library("The Hitchhiker's Guide to the Galaxy")
+
+    # 8. View the final catalog
+    my_library.display_catalog()
+
+if __name__ == "__main__":
+    main()
